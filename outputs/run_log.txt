@@ -1,0 +1,24 @@
+== 1) Learning ==
+[RF]  MAE=8.76 (Manhattan 16.79)  R2=0.806 (Manhattan 0.364)
+[DT]  depth=5 next-move accuracy=0.770 (greedy baseline 0.730)
+== 2) Optimization (GA / Hill Climbing on training mazes) ==
+GA: w=1.389 alpha=0.894 fitness=0.3921
+HC: w=1.388 alpha=0.771 fitness=0.4041
+== 3) Benchmark on UNSEEN mazes ==
+ level                algorithm  success_rate  avg_cost  cost_vs_optimal  optimal_found  nodes_expanded  search_ms  total_ms
+  Easy                      BFS           1.0    31.000            1.059          0.533          98.267      0.215     0.215
+  Easy                      UCS           1.0    29.400            1.000          1.000          96.533      0.310     0.310
+  Easy           A* (Manhattan)           1.0    29.400            1.000          1.000          47.800      0.160     0.160
+  Easy             A* (Learned)           1.0    29.800            1.014          0.800          40.533      0.177     7.913
+  Easy A* (Learned + Optimized)           1.0    29.667            1.011          0.867          35.000      0.124     7.859
+Medium                      BFS           1.0   103.933            1.023          0.533         449.133      0.636     0.636
+Medium                      UCS           1.0   101.733            1.000          1.000         448.400      1.041     1.041
+Medium           A* (Manhattan)           1.0   101.733            1.000          1.000         363.600      0.890     0.890
+Medium             A* (Learned)           1.0   107.867            1.065          0.267         230.333      0.639    11.110
+Medium A* (Learned + Optimized)           1.0   102.200            1.005          0.800         241.733      0.635    11.106
+  Hard                      BFS           1.0   295.067            1.016          0.467        1146.000      1.614     1.614
+  Hard                      UCS           1.0   291.000            1.000          1.000        1151.600      2.654     2.654
+  Hard           A* (Manhattan)           1.0   291.000            1.000          1.000        1034.533      2.604     2.604
+  Hard             A* (Learned)           1.0   293.933            1.011          0.600         799.267      2.243    15.283
+  Hard A* (Learned + Optimized)           1.0   291.067            1.000          0.933         954.733      2.516    15.557
+Saved outputs/ ...
