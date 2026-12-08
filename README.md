@@ -1,3 +1,4 @@
+
 # AI Maze Solver
 
 Intelligent agent that solves mazes of different layouts, obstacles and movement costs, combining
@@ -74,3 +75,7 @@ GA result: `w = 1.39`, `α = 0.89`.
   when node expansion is expensive (large state spaces, costly simulators). Both search time and total time
   (incl. inference) are reported.
 * Results are averages over 15 mazes per level, so differences of a few percent are within noise.
+=======
+# mazaai
+......
+>>>>>>> e151f246a54ffdac722283d5029ed678271a7046
