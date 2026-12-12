@@ -117,7 +117,7 @@ with tab1:
         if play and res.success:
             for a in range(0, res.steps + 1, max(1, res.steps // 60)):
                 render(res.expanded, a)
-                time.sleep(0.03)
+                time.sleep(0.003)
             render(res.expanded, res.steps)
         else:
             render(explored_k if explored_k < n_exp else res.expanded, agent_i)
