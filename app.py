@@ -20,14 +20,21 @@ st.set_page_config(page_title="AI Maze Solver", page_icon="🧭", layout="wide")
 
 
 # ----------------------------------------------------------------- cached resources
-@st.cache_resource(show_spinner="Training the learning models on solved mazes ...")
+
+@st.cache_resource(show_spinner="Loading or training the learning models ...")
 def get_models(force=False):
     if os.path.exists(MODEL_PATH) and not force:
-        return LearnedModels.load(MODEL_PATH)
+        try:
+            return LearnedModels.load(MODEL_PATH)
+        except Exception as e:
+            print(f"Could not load saved models: {e}")
+            st.warning("Saved models are incompatible. Training new models...")
+
     m = train_models(verbose=False)
     os.makedirs("models", exist_ok=True)
     m.save(MODEL_PATH)
     return m
+
 
 
 models = get_models()
